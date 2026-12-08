@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#010207" />
+  <title>ASCII Drone Portrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Single Primary Show Canvas -->
+    <canvas id="showCanvas" aria-label="Animated ASCII Drone Show Portrait"></canvas>
+
+    <!-- Autoplay Audio Unlock Pill -->
+    <button id="audioUnlockPill" class="audio-pill hidden" type="button" aria-label="Enable background music">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+      <span>Tap to enable audio</span>
+    </button>
+
+    <!-- Opening Overlay: ONLY Start Button -->
+    <div id="welcomeModal" class="start-overlay">
+      <button id="generateShowBtn" type="button" class="start-btn" aria-label="Start Show">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span>Start</span>
+      </button>
+    </div>
+
+    <!-- Minimal Bottom Glassmorphism Control Bar -->
+    <nav id="controlBar" class="control-bar" aria-label="Show Controls">
+      <button id="btnReplay" class="ctrl-btn" type="button" title="Replay Show" aria-label="Replay Show">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+        </svg>
+        <span>Replay</span>
+      </button>
+
+      <button id="btnPlayPause" class="ctrl-btn ctrl-primary" type="button" title="Play or Pause" aria-label="Play or Pause">
+        <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+        <svg id="iconPlay" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span id="playPauseLabel">Pause</span>
+      </button>
+
+      <button id="btnMusic" class="ctrl-btn" type="button" title="Toggle Music" aria-label="Toggle Music">
+        <svg id="iconMusicOn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <svg id="iconMusicOff" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2z"/>
+        </svg>
+        <span>Music</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="photo.js"></script>
+  <script src="music.js"></script>
+  <script src="photo-processor.js"></script>
+  <script src="ascii-engine.js"></script>
+  <script src="drone-show.js"></script>
+</body>
+</html>
